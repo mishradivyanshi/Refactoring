@@ -24,6 +24,21 @@ public class TasksTest extends TestCase {
         assertEquals(expected, writer.toString());
     }
 
+    @Test
+    public void testFormatSingleTaskNotDone() throws IOException {
+        Tasks tasks = new Tasks();
+        tasks.add(new Task(2, "Review code", false));
+
+        StringWriter writer = new StringWriter();
+        tasks.format(writer);
+
+        String expected = "[ ] 2: Review code\n";
+        assertEquals(expected, writer.toString());
+    }
+
+
+
+
     }
 
 
