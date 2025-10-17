@@ -41,6 +41,7 @@ public final class TaskList {
     }
 
     private void show() throws IOException {
+        Tasks tasks= new  Tasks();
         Tasks.formatProject(writer,tasks);
     }
 
