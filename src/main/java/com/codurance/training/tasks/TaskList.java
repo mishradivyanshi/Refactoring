@@ -41,11 +41,7 @@ public final class TaskList {
     }
 
     private void show() throws IOException {
-        for (Map.Entry<String, List<com.codurance.training.tasks.Task>> project : tasks.entrySet()) {
-            writer.write(project.getKey());
-            writer.write("\n");
-            Tasks.format(project, writer);
-        }
+        Tasks.formatProject(writer,tasks);
     }
 
     private void add(String commandLine) {
