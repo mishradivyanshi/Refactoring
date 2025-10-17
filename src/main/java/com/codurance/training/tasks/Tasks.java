@@ -15,11 +15,13 @@ public class Tasks extends ArrayList<Task> {
         }
     }
 
-//    void formatProject(Writer writer, Map<String, List<Task>> tasks) throws IOException {
-//        for (Map.Entry<String, List<Task>> project : tasks.entrySet()) {
-//            writer.write(project.getKey());
-//            writer.write("\n");
-//            format(project, writer);
-//        }
-//    }
+    void formatProject(Writer writer, Map<String, List<Task>> tasks) throws IOException {
+        for (Map.Entry<String, List<Task>> project : tasks.entrySet()) {
+            writer.write(project.getKey());
+            writer.write("\n");
+            Tasks projectTasks = new Tasks();
+            projectTasks.addAll(project.getValue());
+            projectTasks.format(writer);
+        }
+    }
 }

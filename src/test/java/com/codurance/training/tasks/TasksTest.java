@@ -10,27 +10,22 @@ import java.util.*;
 
 public class TasksTest extends TestCase {
 
+
+
     @Test
     public void testFormatSingleTaskDone() throws IOException {
-        // Arrange
-//        @Test
-//        public void testFormatSingleTaskDone() throws IOException {
-//            // Arrange
-//            Task task = new Task(1, "Write code", true); // done task
-//            List<Task> taskList = new ArrayList<>();
-//            taskList.add(task);
-//
-//            // Assuming your format method is non-static and belongs to a Tasks class that holds List<Task>
-//            Tasks tasks = new Tasks(taskList); // pass the list to Tasks object
-//            Writer writer = new StringWriter();
-//
-//            // Act
-//            tasks.format(writer); // call instance method
-//
-//            // Assert
-//            String expected = "[x] 1: Write code\n";
-//            assertEquals(expected, writer.toString());
-//        }
+        Tasks tasks = new Tasks();
+        tasks.add(new Task(1, "Write code", true));
+
+        StringWriter writer = new StringWriter();
+        tasks.format(writer);
+
+        String expected = "[x] 1: Write code\n";
+        assertEquals(expected, writer.toString());
+    }
+
+    }
+
 
 
 
@@ -49,4 +44,3 @@ public class TasksTest extends TestCase {
 
 
 
-}
